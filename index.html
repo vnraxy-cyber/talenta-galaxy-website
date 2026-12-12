@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Talenta Galaxy English Course di Jaka Setia, Bekasi Selatan. Belajar bahasa Inggris sambil bermain, supaya anak berani bicara.">
+<title>Talenta Galaxy English Course — Jaka Setia, Bekasi Selatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div id="pbar"></div>
+<svg class="pbar-r" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-rocket"/></svg>
+
+<!-- Kumpulan gambar kecil (sprite) yang dipakai ulang di seluruh halaman -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs><clipPath id="lowHalf"><rect x="0" y="50" width="100" height="60"/></clipPath></defs>
+
+ <symbol id="s-star" viewBox="0 0 100 100">
+  <path d="M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 37l30-3z" fill="#ffc2cb" stroke="#c8213a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="41" cy="50" r="3.5" fill="#2b1a1e"/><circle cx="59" cy="50" r="3.5" fill="#2b1a1e"/>
+  <circle cx="34" cy="58" r="4" fill="#ff9fb0" opacity=".8"/><circle cx="66" cy="58" r="4" fill="#ff9fb0" opacity=".8"/>
+  <path d="M44 58q6 6 12 0" fill="none" stroke="#2b1a1e" stroke-width="2.5" stroke-linecap="round"/>
+ </symbol>
+
+ <symbol id="s-planet" viewBox="0 0 100 100">
+  <g transform="rotate(-20 50 50)"><ellipse cx="50" cy="50" rx="46" ry="12" fill="none" stroke="#c8213a" stroke-width="7"/></g>
+  <circle cx="50" cy="50" r="27" fill="#ffd3da" stroke="#e0485d" stroke-width="3"/>
+  <circle cx="66" cy="38" r="4" fill="#ffb3bf"/><circle cx="36" cy="60" r="3.500" fill="#ffb3bf"/>
+  <g transform="rotate(-20 50 50)" clip-path="url(#lowHalf)"><ellipse cx="50" cy="50" rx="46" ry="12" fill="none" stroke="#c8213a" stroke-width="7"/></g>
+  <circle cx="42" cy="40" r="3" fill="#2b1a1e"/><circle cx="58" cy="40" r="3" fill="#2b1a1e"/>
+  <path d="M45 46q5 5 10 0" fill="none" stroke="#2b1a1e" stroke-width="2.500" stroke-linecap="round"/>
+ </symbol>
+
+ <symbol id="s-rocket" viewBox="0 0 100 100">
+  <path d="M50 4c15 14 17 36 12 56H38C33 40 35 18 50 4z" fill="#fff" stroke="#e6c7cd" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 4c7 7 11 15 13 24H37c2-9 6-17 13-24z" fill="#c8213a"/>
+  <circle cx="50" cy="40" r="8.500" fill="#ffe1e5" stroke="#e0485d" stroke-width="3"/>
+  <path d="M38 50L22 70l16-4zM62 50l16 20-16-4z" fill="#c8213a"/>
+  <path class="flame" d="M41 62q9 32 18 0z" fill="#ffc2cb"/><path class="flame" d="M45 62q5 18 10 0z" fill="#ff8a3d"/>
+ </symbol>
+
+ <symbol id="s-cloud" viewBox="0 0 100 100">
+  <path d="M26 72a17 17 0 0 1 2-33 23 23 0 0 1 43-5 19 19 0 0 1 3 38z" fill="#ffffff" stroke="#f3c9d0" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="43" cy="56" r="3" fill="#2b1a1e"/><circle cx="59" cy="56" r="3" fill="#2b1a1e"/>
+  <circle cx="37" cy="63" r="4" fill="#ff9fb0" opacity=".7"/><circle cx="65" cy="63" r="4" fill="#ff9fb0" opacity=".7"/>
+  <path d="M46 62q5 5 10 0" fill="none" stroke="#2b1a1e" stroke-width="2.500" stroke-linecap="round"/>
+ </symbol>
+
+ <symbol id="s-pencil" viewBox="0 0 100 100">
+  <g transform="rotate(35 50 50)">
+   <rect x="40" y="8" width="20" height="62" rx="3" fill="#ffc2cb" stroke="#c8213a" stroke-width="3"/>
+   <rect x="40" y="8" width="20" height="12" rx="3" fill="#ff9fb0" stroke="#c8213a" stroke-width="3"/>
+   <path d="M40 70h20l-10 22z" fill="#f6dcae" stroke="#c8213a" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M46 84h8l-4 8z" fill="#2b1a1e"/>
+   <circle cx="45" cy="42" r="2.500" fill="#2b1a1e"/><circle cx="55" cy="42" r="2.500" fill="#2b1a1e"/>
+   <path d="M46 49q4 4 8 0" fill="none" stroke="#2b1a1e" stroke-width="2" stroke-linecap="round"/>
+  </g>
+ </symbol>
+
+ <symbol id="s-heart" viewBox="0 0 100 100"><path d="M50 86C20 62 10 46 10 32a20 20 0 0 1 40-6 20 20 0 0 1 40 6c0 14-10 30-40 54z" fill="#ff8fa0" stroke="#c8213a" stroke-width="4" stroke-linejoin="round"/><path d="M26 30a10 10 0 0 1 10-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></symbol>
+ <symbol id="s-spark" viewBox="0 0 100 100"><path d="M50 6c4 24 20 40 44 44-24 4-40 20-44 44-4-24-20-40-44-44 24-4 40-20 44-44z" fill="#fff" stroke="#f3c9d0" stroke-width="4" stroke-linejoin="round"/></symbol>
+ <symbol id="s-a" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="20" fill="#ffd3da" stroke="#f0a6b4" stroke-width="4"/><text x="50" y="68" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="56" font-weight="800" fill="#c8213a">A</text></symbol>
+ <symbol id="s-b" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="20" fill="#ffc2cb" stroke="#f0a6b4" stroke-width="4"/><text x="50" y="68" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="56" font-weight="800" fill="#9c1329">B</text></symbol>
+ <symbol id="s-c" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="20" fill="#ffe1e5" stroke="#f0a6b4" stroke-width="4"/><text x="50" y="68" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="56" font-weight="800" fill="#9c1329">C</text></symbol>
+</svg>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#atas"><svg class="lg-star"><use href="#s-star"/></svg><span><b>Talenta</b> Galaxy</span></a>
+  <nav id="nav"><a href="#cara">Cara belajar</a><a href="#coba">Coba dulu</a><a href="#program">Program</a><a href="#tentang">Tentang</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
+  <a class="btn nav-cta" href="#kontak"><span>Tanya kelas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <button id="menuBtn" aria-label="Menu">Menu</button>
+ </div>
+</header>
+
+<main id="atas">
+<section class="hero">
+ <svg class="doodle dd1" viewBox="0 0 40 40" fill="none" stroke="#c8213a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3l4.500 11.500L36 16l-9 8 3 12-10-7-10 7 3-12-9-8 11.500-1.500z"/></svg>
+ <svg class="doodle dd2" viewBox="0 0 70 20" fill="none" stroke="#9c1329" stroke-width="3" stroke-linecap="round"><path d="M3 12c6-12 10 12 16 0s10 12 16 0 10 12 16 0 10 12 16 0"/></svg>
+ <svg class="doodle dd3" viewBox="0 0 40 40" fill="none" stroke="#c8213a" stroke-width="3.500" stroke-linecap="round"><circle cx="20" cy="20" r="14"/></svg>
+ <svg class="cute cloud" style="--w:130px;top:30px" aria-hidden="true"><use href="#s-cloud"/></svg>
+ <svg class="cute cloud slow" style="--w:90px;top:300px" aria-hidden="true"><use href="#s-cloud"/></svg>
+ <svg class="cute pop fl1 hide-sm" data-say="Rocket" style="--w:78px;--r:20deg;top:96px;right:2%"><use href="#s-rocket"/></svg>
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <div class="icon-row" aria-label="Klik untuk mendengar kata">
+    <button class="ic" data-say="Star"><svg><use href="#s-star"/></svg></button>
+    <button class="ic" data-say="Planet"><svg><use href="#s-planet"/></svg></button>
+    <button class="ic" data-say="Rocket"><svg><use href="#s-rocket"/></svg></button>
+    <button class="ic" data-say="Cloud"><svg><use href="#s-cloud"/></svg></button>
+    <button class="ic" data-say="Pencil"><svg><use href="#s-pencil"/></svg></button>
+    <button class="ic" data-say="A"><svg><use href="#s-a"/></svg></button>
+    <button class="ic" data-say="Heart"><svg><use href="#s-heart"/></svg></button>
+   </div>
+   <span class="pill-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Jaka Setia, Bekasi Selatan</span>
+   <h1>Les bahasa Inggris, tempat anak <span class="hl">berani <span class="rot" id="rotW">bicara</span></span></h1>
+   <p>Banyak anak sebenarnya paham, tapi takut salah. Di Talenta Galaxy, anak diajak belajar pelan-pelan, sambil bermain, sampai bahasa Inggris terasa biasa saja.</p>
+   <div class="hero-actions">
+    <a class="btn" href="#kontak">Tanya jadwal &amp; kelas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn alt" href="#coba"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Coba kuis kecil</a>
+   </div>
+   <ul class="hero-tags">
+    <li>Suasana suportif</li><li>Belajar sambil main</li><li>Boleh salah, boleh tanya</li>
+   </ul>
+  </div>
+
+  <div class="hero-visual">
+   <figure class="photo">
+    <img src="assets/talenta-galaxy-signage.png" alt="Papan nama Talenta Galaxy English Course: Confidence Starts Here">
+    <figcaption>Papan nama kami</figcaption>
+   </figure>
+   <figure class="photo2">
+    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=420&q=75" alt="Anak-anak belajar bersama">
+    <figcaption>belajar bareng</figcaption>
+   </figure>
+   <div class="sticker">yuk,<br>kenalan!</div>
+   <button class="sbub s1" data-say="Hello">Hello!</button>
+   <button class="sbub s2" data-say="Brave">Brave</button>
+   <button class="sbub s3" data-say="Friend">Friend</button>
+   <div class="note"><svg viewBox="0 0 54 48" fill="none" stroke="#c8213a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c18 2 30 12 40 32M44 38l-14-3M44 38l2-14"/></svg><span class="hand">mampir ya!</span></div>
+  </div>
+ <div class="gbub" id="gbub" aria-live="polite">Hi!</div>
+ <svg class="galy" id="galy" viewBox="-8 0 116 100" role="button" aria-label="Sapa Galy si bintang">
+  <path class="arm" d="M86 54q14-6 12-24" fill="none" stroke="#c8213a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M14 54q-10 6-8 18" fill="none" stroke="#c8213a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 37l30-3z" fill="#ffc2cb" stroke="#c8213a" stroke-width="4" stroke-linejoin="round"/>
+  <g class="eye"><circle cx="41" cy="50" r="6" fill="#fff"/><circle class="pupil" cx="41" cy="50" r="3.200" fill="#2b1a1e"/></g>
+  <g class="eye"><circle cx="59" cy="50" r="6" fill="#fff"/><circle class="pupil" cx="59" cy="50" r="3.200" fill="#2b1a1e"/></g>
+  <circle cx="33" cy="60" r="4.500" fill="#ff9fb0" opacity=".85"/><circle cx="67" cy="60" r="4.500" fill="#ff9fb0" opacity=".85"/>
+  <path d="M43 60q7 9 14 0z" fill="#c8213a" stroke="#2b1a1e" stroke-width="2.500" stroke-linejoin="round"/>
+ </svg>
+ </div>
+</section>
+
+<div class="wrap hi-strip fade">
+ <div class="hi"><svg><use href="#s-planet"/></svg><div><b>Jaka Setia</b><span>Bekasi Selatan</span></div></div>
+ <div class="hi"><svg><use href="#s-pencil"/></svg><div><b>English Course</b><span>bimbingan &amp; speaking</span></div></div>
+ <div class="hi"><svg><use href="#s-heart"/></svg><div><b>Suportif</b><span>pendampingan yang sabar</span></div></div>
+ <div class="hi"><svg><use href="#s-star"/></svg><div><b>Confidence</b><span>starts here</span></div></div>
+</div>
+
+<section id="cara" style="padding-top:60px">
+ <svg class="cute pop fl2" data-say="Planet" style="--w:100px;--r:-8deg;top:30px;right:3%"><use href="#s-planet"/></svg>
+ <svg class="cute pop fl1 hide-sm" data-say="Star" style="--w:54px;--r:12deg;bottom:30px;left:3%"><use href="#s-star"/></svg>
+ <div class="wrap split">
+ <div class="fade"><span class="hand">kenapa di sini?</span><h2>Mengapa orang tua memilih Talenta Galaxy</h2><p class="lead">Kami percaya setiap anak punya cara dan kecepatan sendiri. Tugas kami menemani, bukan menekan.</p></div>
+ <ol class="steps fade">
+  <li><span class="n">1</span><div><h3>Mulai dari yang bisa</h3><p>Anak memahami dulu tujuan belajarnya dan melihat sendiri kemajuannya dari minggu ke minggu.</p></div></li>
+  <li><span class="n">2</span><div><h3>Boleh salah, boleh tanya</h3><p>Suasana kelas dibuat nyaman supaya anak berani bertanya dan mencoba tanpa takut ditertawakan.</p></div></li>
+  <li><span class="n">3</span><div><h3>Tumbuh dari rasa ingin tahu</h3><p>Kami dorong anak penasaran, mandiri, dan percaya pada kemampuannya sendiri.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="try" id="coba">
+ <svg class="cute pop fl1" data-say="A" style="--w:62px;--r:-12deg;top:-24px;right:26%"><use href="#s-a"/></svg>
+ <svg class="cute pop fl2" data-say="B" style="--w:62px;--r:8deg;top:-34px;right:18%"><use href="#s-b"/></svg>
+ <svg class="cute pop fl3" data-say="C" style="--w:62px;--r:-5deg;top:-22px;right:10%"><use href="#s-c"/></svg>
+ <svg class="cute pop fl2 hide-sm" data-say="Pencil" style="--w:84px;--r:0deg;bottom:-26px;left:3%"><use href="#s-pencil"/></svg>
+ <div class="wrap">
+ <div class="try-head fade"><div><span class="hand">sambil main</span><h2>Coba dulu sebelum daftar</h2></div><p class="lead" style="max-width:380px">Ajak adik atau anak Anda main kuis dan balik kartu kata ini. Tekan tombol suara untuk mendengar cara bacanya.</p></div>
+ <div class="try-grid">
+  <div class="sheet fade">
+   <h3>Tebak kata</h3><p class="sub">Lihat gambar, pilih kata Inggrisnya.</p>
+   <div id="qPlay">
+    <div class="qtop"><span>Benar: <b id="qScore">0</b></span><span id="qNum">1 / 5</span></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <div class="pic" id="qPic"></div>
+    <div class="options" id="qOpts"></div>
+    <div class="fb" id="qFb" aria-live="polite"></div>
+   </div>
+   <div class="result hidden" id="qEnd"><div class="hand" style="font-size:2.2rem" id="endHand"></div><h4 id="endTitle"></h4><p id="endText"></p><button class="btn" id="again">Main lagi</button></div>
+  </div>
+  <div class="sheet fade">
+   <h3>Kartu kata</h3><p class="sub">Klik kartu untuk membaliknya.</p>
+   <div class="cards" id="cards"></div>
+   <p class="tip">Suara memakai fitur bawaan browser; kualitasnya bisa beda tiap perangkat. Bintang terkumpul: <span id="skor">0</span></p>
+  </div>
+ </div>
+</div></section>
+
+<!-- Foto di carousel ini hanya contoh (stok). Ganti dengan foto kegiatan kelas Talenta Galaxy yang asli. -->
+<section class="gallery" id="kegiatan">
+ <svg class="cute pop fl3" data-say="Cloud" style="--w:110px;--r:0deg;top:60px;right:6%"><use href="#s-cloud"/></svg>
+ <svg class="cute pop fl1 hide-sm" data-say="Star" style="--w:46px;--r:-14deg;top:130px;right:20%"><use href="#s-star"/></svg>
+ <div class="wrap">
+ <div class="fade"><span class="hand">intip kelasnya</span><h2>Seperti apa belajar di sini?</h2><p class="lead">Geser, klik panah, atau biarkan jalan sendiri.</p></div>
+ <div class="car fade" id="car" tabindex="0" aria-roledescription="carousel" aria-label="Kegiatan belajar">
+  <div class="car-view"><div class="car-track" id="carTrack">
+   <article class="slide"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=75" alt="Anak belajar bersama" loading="lazy"><span class="tg">Kosakata</span><h3>Kenalan dengan kata baru</h3><p>Dari benda sehari-hari sampai kata yang sering dipakai, dikenalkan pelan-pelan.</p></article>
+   <article class="slide"><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=900&q=75" alt="Guru mendampingi siswa" loading="lazy"><span class="tg">Speaking</span><h3>Berani bicara, walau belum sempurna</h3><p>Latihan ngobrol dalam suasana santai, supaya salah bukan lagi hal yang menakutkan.</p></article>
+   <article class="slide"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=75" alt="Aktivitas kelas" loading="lazy"><span class="tg">Aktivitas</span><h3>Belajar sambil bermain</h3><p>Permainan dan kegiatan kreatif yang membuat anak betah dan ingin ikut.</p></article>
+   <article class="slide"><img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=75" alt="Membaca bersama" loading="lazy"><span class="tg">Membaca</span><h3>Membaca dan bercerita</h3><p>Kebiasaan membaca membantu kosakata anak tumbuh dengan sendirinya.</p></article>
+  </div></div>
+  <div class="car-ctl">
+   <button class="car-btn" id="prev" aria-label="Sebelumnya"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <div class="dots" id="dots"></div>
+   <button class="car-btn" id="next" aria-label="Berikutnya"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+ </div>
+</div></section>
+
+<section id="program">
+ <svg class="cute pop fl2" data-say="Star" style="--w:70px;--r:10deg;top:50px;right:7%"><use href="#s-star"/></svg>
+ <svg class="cute pop fl1 hide-sm" data-say="Rocket" style="--w:60px;--r:-25deg;bottom:30px;right:3%"><use href="#s-rocket"/></svg>
+ <div class="wrap">
+ <div class="fade" style="margin-bottom:30px"><span class="hand">pilih yang cocok</span><h2>Program belajar</h2><p class="lead">Detail kelas, usia, dan jadwal akan disesuaikan dengan layanan resmi Talenta Galaxy.</p></div>
+ <div class="pcards">
+  <article class="pcard fade"><div class="pic-box"><svg><use href="#s-pencil"/></svg></div><span class="ptag">Program 01</span><h3>Bimbingan Belajar</h3><p>Belajar bahasa Inggris bertahap, dari dasar sampai anak mulai lancar dan terbiasa.</p><a href="#kontak">Tanya program <i>→</i></a></article>
+  <article class="pcard fade"><div class="pic-box"><svg><use href="#s-rocket"/></svg></div><span class="ptag">Program 02</span><h3>Confidence &amp; Speaking</h3><p>Latihan berbicara lewat aktivitas yang kreatif supaya anak makin berani tampil.</p><a href="#kontak">Tanya program <i>→</i></a></article>
+  <article class="pcard fade"><div class="pic-box"><svg><use href="#s-cloud"/></svg></div><span class="ptag">Program 03</span><h3>Konsultasi English Course</h3><p>Ngobrol dulu soal kebutuhan dan level anak, lalu kami bantu cari kelas yang pas.</p><a href="#kontak">Tanya program <i>→</i></a></article>
+ </div>
+</div></section>
+
+<section id="tentang" style="padding-top:20px"><div class="wrap about">
+ <div class="pwrap fade">
+  <div class="polaroid"><img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=80" alt="Anak membaca buku" loading="lazy"></div>
+  <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs><circle cx="60" cy="60" r="57" fill="#ffc2cb"/><text font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="12" fill="#2b1a1e"><textPath href="#circ" textLength="262" lengthAdjust="spacing">CONFIDENCE STARTS HERE ★</textPath></text><use href="#s-star" x="38" y="38" width="44" height="44"/></svg>
+ </div>
+ <div class="fade"><span class="hand">tentang kami</span><h2>Setiap anak punya cara untuk bersinar</h2>
+  <p>Talenta Galaxy adalah tempat les bahasa Inggris di Jaka Setia, Bekasi Selatan. Semangat kami tertulis di papan nama: <b>Confidence Starts Here</b>.</p>
+  <p>Bahasa Inggris bukan hanya soal hafalan. Yang kami tumbuhkan adalah keberanian untuk mencoba dan berbicara.</p>
+  <ul><li>Lingkungan belajar yang positif</li><li>Pendampingan yang sabar</li><li>Fokus pada perkembangan tiap anak</li></ul>
+  <a class="btn" href="#kontak">Kenali kami lebih dekat</a></div>
+</div></section>
+
+<section class="say">
+ <svg class="cute pop fl1" data-say="Star" style="--w:64px;--r:14deg;top:36px;right:6%"><use href="#s-star"/></svg>
+ <svg class="cute pop fl2 hide-sm" data-say="Planet" style="--w:80px;--r:-10deg;bottom:34px;left:3%"><use href="#s-planet"/></svg>
+ <div class="wrap say-grid">
+ <div class="fade"><span class="hand">latihan suara</span><h2>Ucapkan dengan lantang</h2><p>Klik kalimatnya, dengarkan, lalu ulangi keras-keras. Makin sering diucapkan, makin terasa biasa.</p></div>
+ <div class="phrases fade" id="phrases"></div>
+</div></section>
+
+<section id="daftar" style="padding-bottom:20px"><div class="wrap">
+ <div class="fade" style="text-align:center"><span class="hand">gampang kok</span><h2>Cara mulai di Talenta Galaxy</h2></div>
+ <div class="how-grid">
+  <svg class="fly" aria-hidden="true"><use href="#s-rocket"/></svg>
+  <div class="how-i fade"><div class="bl">1</div><h3>Isi formulir</h3><p>Ceritakan singkat kebutuhan belajar anak lewat form di bawah.</p></div>
+  <div class="how-i fade"><div class="bl">2</div><h3>Ngobrol lewat WhatsApp</h3><p>Tim kami membalas dan membantu memilih kelas yang pas.</p></div>
+  <div class="how-i fade"><div class="bl">3</div><h3>Mulai belajar</h3><p>Anak datang, kenalan, dan mulai petualangan bahasa Inggrisnya.</p></div>
+ </div>
+</div></section>
+
+<section id="faq">
+ <svg class="cute pop fl2 hide-sm" data-say="Heart" style="--w:60px;--r:-10deg;top:50px;left:4%"><use href="#s-heart"/></svg>
+ <div class="wrap faq-grid">
+  <div class="fade"><span class="hand">sering ditanyakan</span><h2>Pertanyaan dari orang tua</h2><p class="lead">Belum ketemu jawabannya? Tanyakan langsung lewat WhatsApp atau formulir di bawah.</p></div>
+  <div class="faq-list fade">
+   <details open><summary>Les ini cocok untuk anak usia berapa?</summary><p>Rentang usia dan level kelas disesuaikan dengan program yang tersedia. Hubungi kami untuk tahu kelas yang paling pas untuk anak Anda.</p></details>
+   <details><summary>Berapa biaya dan jadwalnya?</summary><p>Biaya dan jadwal bisa berbeda untuk tiap program. Tanyakan lewat formulir atau WhatsApp supaya informasinya selalu yang terbaru.</p></details>
+   <details><summary>Anak saya pemalu, apakah bisa ikut?</summary><p>Bisa. Justru itu yang kami utamakan: suasana yang suportif supaya anak boleh salah, boleh bertanya, dan pelan-pelan berani bicara.</p></details>
+   <details><summary>Bagaimana cara mendaftar?</summary><p>Isi formulir konsultasi, lalu tim kami menghubungi lewat WhatsApp untuk membantu memilih kelas. Kalau sudah cocok, anak bisa mulai belajar.</p></details>
+   <details><summary>Di mana lokasi Talenta Galaxy?</summary><p>RT.001/RW.019, Jaka Setia, Bekasi Selatan, Kota Bekasi, Jawa Barat 17147.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="cta-band-wrap">
+ <div class="wrap">
+  <div class="cta-band fade">
+   <svg class="cb-deco c1" aria-hidden="true"><use href="#s-spark"/></svg>
+   <svg class="cb-deco c2" aria-hidden="true"><use href="#s-star"/></svg>
+   <svg class="cb-deco c3" aria-hidden="true"><use href="#s-heart"/></svg>
+   <span class="hand">yuk, mulai</span>
+   <h2>Beri anak langkah pertama yang berani</h2>
+   <p>Ngobrol dulu dengan tim kami. Kami bantu pilihkan kelas yang paling pas untuk anak Anda.</p>
+   <div class="cta-btns"><a class="btn white" href="#kontak">Daftar sekarang</a><a class="btn ghost" id="waCta" href="#kontak">Chat kami</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="kontak">
+ <svg class="cute pop fl2 hide-sm" data-say="Pencil" style="--w:80px;--r:10deg;top:30px;left:46%"><use href="#s-pencil"/></svg>
+ <svg class="cute pop fl1 hide-sm" data-say="Star" style="--w:50px;--r:-10deg;bottom:40px;left:3%"><use href="#s-star"/></svg>
+ <div class="wrap contact">
+ <div class="fade"><span class="hand">yuk ngobrol</span><h2>Tanya kelas &amp; jadwal</h2><p class="lead">Isi formulir di samping, nanti pesan Anda terkirim lewat WhatsApp ke tim Talenta Galaxy.</p>
+  <div class="info">
+   <div><b>Alamat</b><span>RT.001/RW.019, Jaka Setia, Bekasi Selatan, Kota Bekasi, Jawa Barat 17147</span></div>
+   <div><b>WhatsApp</b><span>Nomor resmi akan ditambahkan</span></div>
+  </div>
+ </div>
+ <form id="form" class="fade"><h3>Konsultasi program belajar</h3>
+  <label for="nama">Nama orang tua / calon siswa</label><input id="nama" required>
+  <label for="telp">Nomor WhatsApp</label><input id="telp" type="tel" placeholder="08xxxxxxxxxx" required>
+  <label for="prog">Program yang diminati</label><select id="prog"><option>English Course</option><option>Informasi Kelas</option><option>Konsultasi Program</option><option>Belum yakin, ingin konsultasi</option></select>
+  <label for="pesan">Pesan (opsional)</label><textarea id="pesan" placeholder="Ceritakan kebutuhan belajar anak"></textarea>
+  <button class="btn" type="submit">Kirim lewat WhatsApp</button>
+  <span class="small">Tautan WhatsApp aktif setelah nomor resmi dimasukkan.</span>
+ </form>
+</div></section>
+</main>
+
+<footer>
+ <div class="f-big" aria-hidden="true">Confidence starts here</div>
+ <div class="wrap">
+  <div class="f-top">
+   <div><span class="hand">kata hari ini</span>
+    <div class="wod"><b id="wodW">Brave</b><span id="wodM">berani</span><button id="wodS" aria-label="Dengarkan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9c1.500 1.500 1.500 4.500 0 6"/></svg></button></div></div>
+   <a class="btn" href="#kontak">Tanya kelas sekarang</a>
+  </div>
+  <div class="f-grid">
+   <div><b class="lg">Talenta Galaxy</b><p>English Course · Confidence Starts Here. Tempat anak belajar bahasa Inggris dengan sabar dan berani bicara.</p></div>
+   <div><h4>Jelajah</h4><a href="#cara">Cara belajar</a><a href="#coba">Coba dulu</a><a href="#kegiatan">Intip kelas</a><a href="#tentang">Tentang kami</a></div>
+   <div><h4>Program</h4><a href="#program">Bimbingan Belajar</a><a href="#program">Confidence &amp; Speaking</a><a href="#program">Konsultasi English Course</a><a href="#daftar">Cara mendaftar</a></div>
+   <div><h4>Hubungi</h4><address>RT.001/RW.019, Jaka Setia,<br>Bekasi Selatan, Kota Bekasi,<br>Jawa Barat 17147</address><a href="https://www.google.com/maps/search/?api=1&query=Talenta+Galaxy+Jaka+Setia+Bekasi+Selatan" target="_blank" rel="noopener">Lihat di Google Maps ↗</a><a href="#kontak">WhatsApp: nomor akan ditambahkan</a></div>
+  </div>
+  <div class="f-bot"><span>© <span id="yr"></span> Talenta Galaxy · Jaka Setia, Bekasi Selatan</span><a class="totop" href="#atas">Kembali ke atas <svg aria-hidden="true"><use href="#s-rocket"/></svg></a></div>
+ </div>
+</footer>
+<a class="wa-float" id="waFloat" href="#kontak" aria-label="Chat Talenta Galaxy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>Chat</span></a>
+
+<script src="js/script.js"></script>
+</body>
+</html>
